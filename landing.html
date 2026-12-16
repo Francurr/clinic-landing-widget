@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ясная клиника — запись к врачу онлайн (демо)</title>
+<meta name="claude:search" content="Учебный лендинг вымышленной клиники в Алматы: заголовок, виджет записи к врачу из трёх шагов (специалист, день, время), блоки «как это работает», врачи и частые вопросы. Светлая и тёмная темы, адаптивная вёрстка. Похоже на сайт частной клиники с онлайн-записью.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#F6F9FE;--sf:#fff;--ink:#0F2142;--mut:#4F5F7A;--line:#DCE5F3;--ac:#2457D6;--aci:#fff;--tint:#E6EEFC;--sun:#FFC95C;--bad:#B42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--bg:#0B1426;--sf:#111D36;--ink:#E8EEFB;--mut:#9FB0CE;--line:#22314F;--ac:#7FA3FF;--aci:#081226;--tint:#162546;--sun:#7A5C10;--bad:#F97066}}
+:root[data-theme="dark"]{color-scheme:dark;
+--bg:#0B1426;--sf:#111D36;--ink:#E8EEFB;--mut:#9FB0CE;--line:#22314F;--ac:#7FA3FF;--aci:#081226;--tint:#162546;--sun:#7A5C10;--bad:#F97066}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geologica",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+a{color:var(--ac);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0}
+.logo{font-weight:700;font-size:1.15rem;letter-spacing:-.01em;display:flex;align-items:center;gap:.55rem}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--tint)}
+.bar nav{display:flex;gap:1.5rem;font-size:.95rem}
+.bar nav a{color:var(--mut);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:start;padding:clamp(2rem,6vw,4.5rem) 0 clamp(3rem,7vw,5rem)}
+h1{font-size:clamp(2.2rem,5.4vw,3.9rem);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:0 0 1.25rem}
+h1 span{background:linear-gradient(transparent 64%,var(--sun) 64%)}
+.lead{font-size:1.15rem;color:var(--mut);max-width:30em;margin:0 0 1.75rem}
+.facts{display:flex;gap:.5rem 2rem;flex-wrap:wrap;margin:0;padding:0;list-style:none;color:var(--mut);font-size:.95rem}
+.facts b{color:var(--ink);font-weight:600}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:1.5rem;box-shadow:0 12px 32px rgba(15,33,66,.08)}
+.card h2{font-size:1.25rem;margin:0 0 1.1rem;letter-spacing:-.01em}
+.grp{margin:0 0 1.1rem;padding:0;border:0}
+.grp>b{display:block;font-size:.88rem;font-weight:500;color:var(--mut);margin-bottom:.45rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font:inherit;font-size:.92rem;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip:hover:not(:disabled){border-color:var(--ac)}
+.chip[aria-pressed="true"]{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.chip:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+label{display:block;font-size:.88rem;font-weight:500;color:var(--mut);margin-bottom:.8rem}
+input{display:block;width:100%;margin-top:.3rem;padding:.65rem .8rem;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.err{color:var(--bad);min-height:1.5em;margin:0 0 .5rem;font-size:.92rem}
+.go{width:100%;font:inherit;font-weight:600;color:var(--aci);background:var(--ac);border:0;border-radius:12px;padding:.85rem 1rem;cursor:pointer}
+.note{font-size:.85rem;color:var(--mut);margin:.8rem 0 0}
+#done h2{outline:none}
+.sum{background:var(--tint);border-radius:10px;padding:.8rem 1rem;margin:0 0 1rem;font-weight:500}
+.ghost{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;cursor:pointer}
+section{padding:clamp(2.5rem,6vw,4rem) 0;border-top:1px solid var(--line)}
+h3{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 1.75rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--tint);color:var(--ac);font-weight:700;margin-bottom:.8rem}
+.steps b{display:block;margin-bottom:.25rem}
+.steps span,.dr span,.faq p{color:var(--mut)}
+.dr{display:grid;grid-template-columns:1.2fr 1fr auto;gap:.5rem 2rem;align-items:center;padding:1.1rem 0;border-top:1px solid var(--line)}
+.dr:first-of-type{border-top:0;padding-top:0}
+.dr b{font-size:1.1rem}
+.faq details{border-top:1px solid var(--line);padding:1rem 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:.6rem 0 0;max-width:42em}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.92rem}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.dr{grid-template-columns:1fr auto}.dr span{grid-column:1}.bar nav{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="bar">
+    <div class="logo"><i></i>Ясная клиника</div>
+    <nav><a href="#how">Как это работает</a><a href="#doctors">Врачи</a><a href="#faq">Вопросы</a></nav>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>Запись к врачу <span>за минуту</span>, без звонков</h1>
+      <p class="lead">Выберите специалиста, день и время. Мы напомним о приёме за сутки, а подготовку к визиту расскажем заранее.</p>
+      <ul class="facts">
+        <li><b>Пн–Сб</b> 9:00–18:00</li>
+        <li><b>30 минут</b> на приём</li>
+        <li><b>Алматы</b>, ул. Примерная, 1</li>
+      </ul>
+    </div>
+
+    <div class="card" id="book">
+      <div id="form">
+        <h2>Записаться на приём</h2>
+        <fieldset class="grp"><b>Специалист</b><div class="chips" id="sp"></div></fieldset>
+        <fieldset class="grp"><b>День</b><div class="chips" id="dy"></div></fieldset>
+        <fieldset class="grp"><b>Время</b><div class="chips" id="tm"></div></fieldset>
+        <label>Имя<input id="nm" autocomplete="name"></label>
+        <label>Телефон<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00"></label>
+        <p class="err" id="err" role="alert"></p>
+        <button type="button" class="go" id="go">Записаться</button>
+        <p class="note">Демо: клиника вымышлена, данные никуда не отправляются.</p>
+      </div>
+      <div id="done" hidden>
+        <h2 tabindex="-1">Запись создана</h2>
+        <p class="sum" id="sum"></p>
+        <button type="button" class="ghost" id="again">Записаться ещё</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h3>Как это работает</h3>
+    <ol class="steps">
+      <li><b>Выберите врача и время</b><span>Свободные окна видны сразу, без ожидания ответа администратора.</span></li>
+      <li><b>Оставьте имя и телефон</b><span>Больше от вас ничего не нужно, карту пациента заведём сами.</span></li>
+      <li><b>Приходите на приём</b><span>За сутки напомним о визите и подскажем, как подготовиться.</span></li>
+    </ol>
+  </section>
+
+  <section id="doctors">
+    <h3>Врачи</h3>
+    <div class="dr"><div><b>Асель Нурланова</b><br>Терапевт</div><span>Ведёт взрослых пациентов, стаж 12 лет.</span><a href="#book" class="pick" data-i="0">Записаться</a></div>
+    <div class="dr"><div><b>Данияр Ермеков</b><br>Кардиолог</div><span>ЭКГ и консультации по давлению, стаж 9 лет.</span><a href="#book" class="pick" data-i="1">Записаться</a></div>
+    <div class="dr"><div><b>Ольга Ким</b><br>Педиатр</div><span>Наблюдает детей с рождения, стаж 15 лет.</span><a href="#book" class="pick" data-i="2">Записаться</a></div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h3>Частые вопросы</h3>
+    <details><summary>Как подготовиться к анализам?</summary><p>Кровь на общий анализ сдают натощак: 8–12 часов без еды, воду пить можно.</p></details>
+    <details><summary>Какой у вас график работы?</summary><p>Работаем с понедельника по субботу, с 9:00 до 18:00. Перерыв с 13:00 до 14:00, воскресенье выходной.</p></details>
+    <details><summary>Можно ли перенести запись?</summary><p>Да, напишите нам за сутки до приёма, и мы подберём другое время.</p></details>
+  </section>
+</div>
+
+<footer>
+  <div class="w">Ясная клиника — учебный проект. Клиника, врачи и данные вымышлены.</div>
+</footer>
+
+<script>
+(function(){
+var SP=[["Терапевт","Асель Нурланова"],["Кардиолог","Данияр Ермеков"],["Педиатр","Ольга Ким"]];
+var T=[];for(var m=540;m<1080;m+=30)if(m<780||m>=840)T.push(m);
+var D=[],d=new Date();d.setHours(0,0,0,0);
+if(new Date().getHours()>=17)d.setDate(d.getDate()+1);
+while(D.length<6){if(d.getDay()!==0)D.push(new Date(d));d.setDate(d.getDate()+1)}
+var st={sp:0,dy:0,tm:null},taken={};
+function $(s){return document.querySelector(s)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function hm(m){return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function fmt(x,o){return new Intl.DateTimeFormat("ru-RU",o).format(x)}
+function key(m){return st.sp+"|"+D[st.dy].getTime()+"|"+m}
+function off(m){var x=new Date(D[st.dy]);x.setMinutes(m);
+  return x<new Date()||!!taken[key(m)]||(st.sp*7+D[st.dy].getDate()*3+m/30*5)%4===0}
+function chips(){
+  $("#sp").innerHTML=SP.map(function(s,i){return'<button type="button" class="chip" data-sp="'+i+'" aria-pressed="'+(st.sp===i)+'">'+s[0]+'</button>'}).join("");
+  $("#dy").innerHTML=D.map(function(x,i){return'<button type="button" class="chip" data-dy="'+i+'" aria-pressed="'+(st.dy===i)+'" aria-label="'+cap(fmt(x,{weekday:"long",day:"numeric",month:"long"}))+'">'+cap(fmt(x,{weekday:"short"}))+" "+x.getDate()+'</button>'}).join("");
+  $("#tm").innerHTML=T.map(function(m){return'<button type="button" class="chip" data-tm="'+m+'"'+(off(m)?' disabled':'')+' aria-pressed="'+(st.tm===m)+'">'+hm(m)+'</button>'}).join("");
+}
+function pick(attr,v){
+  if(attr==="data-sp"){st.sp=v;st.tm=null}
+  if(attr==="data-dy"){st.dy=v;st.tm=null}
+  if(attr==="data-tm")st.tm=v;
+  $("#err").textContent="";chips();
+  var b=document.querySelector("["+attr+'="'+v+'"]');if(b)b.focus();
+}
+$("#book").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b||b.disabled)return;
+  ["data-sp","data-dy","data-tm"].forEach(function(a){if(b.hasAttribute(a))pick(a,+b.getAttribute(a))});
+});
+document.querySelectorAll(".pick").forEach(function(a){
+  a.addEventListener("click",function(){st.sp=+a.dataset.i;st.tm=null;$("#done").hidden=true;$("#form").hidden=false;chips()});
+});
+$("#go").addEventListener("click",function(){
+  var n=$("#nm").value.trim(),p=$("#ph").value.replace(/\D/g,""),e=$("#err");e.textContent="";
+  if(st.tm===null){e.textContent="Выберите время приёма.";return}
+  if(!n){e.textContent="Введите ваше имя.";$("#nm").focus();return}
+  if(p.length<10){e.textContent="Введите телефон полностью, например +7 700 000 00 00.";$("#ph").focus();return}
+  taken[key(st.tm)]=1;
+  $("#sum").textContent=SP[st.sp][1]+", "+SP[st.sp][0].toLowerCase()+" · "+cap(fmt(D[st.dy],{weekday:"long",day:"numeric",month:"long"}))+" в "+hm(st.tm);
+  $("#form").hidden=true;$("#done").hidden=false;$("#done h2").focus();
+});
+$("#again").addEventListener("click",function(){
+  st.tm=null;$("#nm").value="";$("#ph").value="";$("#done").hidden=true;$("#form").hidden=false;chips();
+});
+chips();
+})();
+</script>
+</body>
+</html>
